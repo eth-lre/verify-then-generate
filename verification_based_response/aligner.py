@@ -83,7 +83,7 @@ class StepAlignment(object):
             for j in range(1, n + 1):
                 # Exact match
                 if similarity_matrix[i - 1][j - 1] >= self.similarity_threshold:
-                    scores[i][j] += similarity_matrix[i - 1][j - 1]
+                    scores[i][j] = scores[i - 1][j - 1] + similarity_matrix[i - 1][j - 1]
                     backtracking_table[i][j] = 0
                 # Near match or gap
                 else:
